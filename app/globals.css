@@ -1,0 +1,77 @@
+:root {
+  --bg: #0b0f1a;
+  --panel: #0f1423;
+  --text: #e7f2ff;
+  --muted: #9fb6ce;
+  --accent1: #33e1ff;
+  --accent2: #ff3b6b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+  margin-bottom: 12px;
+}
+
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 800; letter-spacing: 0.3px; }
+.brand span { color: var(--text); }
+
+.controls { display: flex; gap: 8px; align-items: center; }
+.controls button {
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 8px 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.2s ease;
+}
+.controls button:hover { transform: translateY(-1px); }
+.controls button.active { outline: 2px solid var(--accent1); }
+
+.canvasWrap {
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(1200px 400px at 50% -20%, rgba(51,225,255,0.15), transparent 40%),
+              radial-gradient(1200px 400px at 50% 120%, rgba(255,59,107,0.12), transparent 40%),
+              #0b0f1a;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+  margin: 0 auto;
+}
+
+.help {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+@media (max-width: 720px) {
+  .help { grid-template-columns: 1fr; gap: 4px; }
+}
